@@ -6,7 +6,7 @@ sans build, déployable sur **Cloudflare Pages**.
 
 Design calé sur l'ADN documenté de Samuel + le site La Primeur : crème + noir + **accent terracotta**,
 **un mot italique par titre**, **labels mono numérotés**, **shimmer dividers**, **zéro emoji**.
-Produits nommés par **code de fiche CEE officiel** (BAR-TH-171 air/eau, BAR-TH-168 SSC).
+Produits nommés par **code de fiche CEE officiel** (BAR-TH-171 air/eau). Le SSC (BAR-TH-168) est retiré le 04/11/2026 : fiche CEE supprimée ce jour-là (arrêté du 28/10/2026, JO du 03/11), MaPrimeRénov' par geste sans solaire thermique depuis le 01/09/2026.
 Brand-sheet : `design/references/pac_brand.md`.
 
 ## Standards appliqués (refonte 2026-06-10)
