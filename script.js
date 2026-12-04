@@ -483,12 +483,12 @@ var CONFIG = {
       // format YYYYMMDDTHHMMSSZ (en UTC)
       function fmt(dt) { return dt.toISOString().replace(/[-:]/g, "").split(".")[0] + "Z"; }
 
-      var ics = "BEGIN:VCALENDAR\nVERSION:2.0\nPRODID:-//PAC 1 EURO//NONSGML v1.0//EN\nBEGIN:VEVENT\n";
+      var ics = "BEGIN:VCALENDAR\nVERSION:2.0\nPRODID:-//GROUPE ACCORDEUR//NONSGML v1.0//EN\nBEGIN:VEVENT\n";
       ics += "UID:" + Date.now() + "@pac-1euro.com\n";
       ics += "DTSTAMP:" + fmt(new Date()) + "\n";
       ics += "DTSTART:" + fmt(d) + "\n";
       ics += "DTEND:" + fmt(end) + "\n";
-      ics += "SUMMARY:Appel d'estimation PAC à 1 €\n";
+      ics += "SUMMARY:Appel d'estimation Groupe Accordeur\n";
       ics += "DESCRIPTION:Un conseiller vous rappelle depuis le 07 80 94 82 05 pour votre estimation" + (fin ? ", entre " + debut + " h et " + fin + " h" : "") + ".\n";
       ics += "END:VEVENT\nEND:VCALENDAR";
 

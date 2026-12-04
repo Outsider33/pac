@@ -1,4 +1,4 @@
-# PAC à 1 € — Landing B2C (ADN « La Primeur »)
+# Groupe Accordeur (anciennement PAC à 1 €) — Landing B2C (ADN « La Primeur »)
 
 Landing one-page de conversion (PAC à 1 € selon éligibilité, aides MaPrimeRénov' + CEE), avec
 **simulateur d'éligibilité multi-étapes** et **pages légales**. Site **statique** (HTML/CSS/JS pur),
