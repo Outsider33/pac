@@ -489,7 +489,7 @@ var CONFIG = {
       function fmt(dt) { return dt.toISOString().replace(/[-:]/g, "").split(".")[0] + "Z"; }
 
       var ics = "BEGIN:VCALENDAR\nVERSION:2.0\nPRODID:-//GROUPE ACCORDEUR//NONSGML v1.0//EN\nBEGIN:VEVENT\n";
-      ics += "UID:" + Date.now() + "@pac-1euro.com\n";
+      ics += "UID:" + Date.now() + "@groupeaccordeur.fr\n";
       ics += "DTSTAMP:" + fmt(new Date()) + "\n";
       ics += "DTSTART:" + fmt(d) + "\n";
       ics += "DTEND:" + fmt(end) + "\n";
