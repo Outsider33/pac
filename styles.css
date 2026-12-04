@@ -423,3 +423,8 @@ h1 .it,h2 .it{color:inherit}
 .sticky-cta .btn-appel svg{flex:0 0 auto}
 @media (max-width:61.25em){ .hdr-num{display:none} }
 @media (max-width:37.5em){ .logo-svg{height:13px} .btn-contour{padding:10px 16px;min-height:44px} }
+
+/* 04/12 : question de l'âge de la maison, sous la surface (étape 4 du test) */
+.anc{border:0;padding:0;margin:4px 0 14px;min-width:0}
+.anc-q{font-size:13px;font-weight:600;color:var(--ink-700);padding:0;margin-bottom:7px}
+.anc .opt{padding:14px 16px}

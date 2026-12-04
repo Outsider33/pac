@@ -27,16 +27,17 @@
 <link rel="preload" as="font" type="font/woff2" href="fonts/instrumentsans-sub.woff2" crossorigin />
 <!-- 04/12 : Groupe Accordeur, une seule police (Instrument Sans, 400 à 700, caractères du français, 29 Ko) au lieu de cinq -->
 <style>@font-face{font-family:'Instrument Sans';font-style:normal;font-weight:400 700;font-display:swap;src:url(fonts/instrumentsans-sub.woff2) format('woff2-variations'),url(fonts/instrumentsans-sub.woff2) format('woff2');unicode-range:U+0020-007E,U+00A0-00FF,U+0131,U+0152-0153,U+02C6,U+02DA,U+02DC,U+2013-2014,U+2018-201A,U+201C-201E,U+2022,U+2026,U+2039-203A,U+202F,U+20AC,U+2122,U+2192,U+2212}</style>
-<link rel="stylesheet" href="styles.css" />
+<link rel="stylesheet" href="styles.css?v=20261204" />
 <style>/* 31/10 : bloc prix (fiche G2), coût moyen ADEME */.prix-chiffres{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:28px}.prix-chiffre{background:#fff;border:1px solid var(--border);border-radius:var(--radius-card);padding:20px 22px}.prix-chiffre .n{font-family:var(--font-title);font-size:clamp(28px,3.2vw,40px);font-weight:600;letter-spacing:-.02em;line-height:1.05;font-variant-numeric:tabular-nums}.prix-chiffre .n .u{font-size:.42em;color:var(--terra-500);margin-left:4px;letter-spacing:0}.prix-chiffre .l{font-family:var(--font-mono);font-size:12px;color:var(--ink-500);margin-top:8px;letter-spacing:.02em;line-height:1.45}.prix-chiffre.total{background:var(--sage-50);border-color:var(--sage-300)}.prix-texte{font-size:16px;color:var(--ink-700);line-height:1.6;max-width:62ch;margin-top:24px}.prix-note{font-size:13px;color:var(--ink-500);line-height:1.55;max-width:70ch;margin:14px 0 22px}.prix-note a{text-decoration:underline;text-underline-offset:2px}@media (max-width:37.5em){.prix-chiffres{grid-template-columns:1fr;gap:10px}.prix-chiffre{padding:14px 18px;display:flex;justify-content:space-between;align-items:center;gap:14px}.prix-chiffre .n{white-space:nowrap}.prix-chiffre .l{margin-top:0;text-align:right}}</style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
 {"@type":"HVACBusiness","name":"Groupe Accordeur","description":"Installation de pompes à chaleur avec aides déduites (fiche CEE BAR-TH-171), aides MaPrimeRénov'.","url":"https://pac-1euro.com/","telephone":"+33780948205","email":"contact@pac-1euro.com","areaServed":"France métropolitaine (hors Corse)","priceRange":"€"},
 {"@type":"FAQPage","mainEntity":[
-{"@type":"Question","name":"Quel sera mon reste à charge ?","acceptedAnswer":{"@type":"Answer","text":"Un reste à charge légal minimum de 10% du devis s'applique. Les aides (MaPrimeRénov' + CEE) en couvrent l'essentiel selon vos revenus. Pour les foyers aux revenus les plus modestes, nos installateurs partenaires prennent en charge le solde sur leur propre marge, ce qui ramène le reste à charge à 0 €."}},
+{"@type":"Question","name":"Quel sera mon reste à charge ?","acceptedAnswer":{"@type":"Answer","text":"Un reste à charge légal minimum de 10% du devis s'applique. Les aides (MaPrimeRénov' + CEE) en couvrent l'essentiel selon vos revenus. Pour les foyers aux revenus les plus modestes, nos installateurs partenaires prennent en charge le solde sur leur propre marge, ce qui ramène le reste à charge à 0 €. Vous ne payez rien avant la fin des travaux."}},
 {"@type":"Question","name":"Comment savoir si je suis éligible ?","acceptedAnswer":{"@type":"Answer","text":"L'éligibilité dépend de votre statut (propriétaire occupant, propriétaire bailleur ou locataire), de votre logement et de votre chauffage actuel. Le test en ligne vous situe en moins de 2 minutes, et le conseiller confirme le montant exact de vos aides lors du rappel."}},
-{"@type":"Question","name":"Vais-je être harcelé d'appels ?","acceptedAnswer":{"@type":"Answer","text":"Non, et ce n'est pas qu'une promesse commerciale : depuis le 11 août 2026, le démarchage téléphonique en rénovation énergétique est interdit en France. Nous appelons uniquement les personnes qui ont elles-mêmes demandé à être rappelées, une seule fois, sous 24 heures ouvrées, et seulement au sujet du projet qu'elles ont indiqué (article R223-4 du code de la consommation). Si vous ne cochez pas la case, personne ne vous appelle."}},
-{"@type":"Question","name":"Qui réalise l'installation ?","acceptedAnswer":{"@type":"Answer","text":"Un installateur certifié RGE. C'est la condition des aides de l'État, et vos travaux sont couverts par la garantie décennale."}},
+{"@type":"Question","name":"Vais-je être harcelé d'appels ?","acceptedAnswer":{"@type":"Answer","text":"Non, et ce n'est pas qu'une promesse commerciale : le démarchage téléphonique en rénovation énergétique est interdit en France. Nous appelons uniquement les personnes qui ont elles-mêmes demandé à être rappelées, une seule fois, sous 24 heures ouvrées, et seulement au sujet du projet qu'elles ont indiqué (article R223-4 du code de la consommation). Si vous ne cochez pas la case, personne ne vous appelle."}},
+{"@type":"Question","name":"Qui réalise l'installation ?","acceptedAnswer":{"@type":"Answer","text":"Un installateur certifié RGE, la qualification exigée par l'État pour les aides. Son nom vous est donné avant sa visite, et vos travaux sont couverts par la garantie décennale."}},
+{"@type":"Question","name":"Que devient ma vieille cuve de fioul ?","acceptedAnswer":{"@type":"Answer","text":"L'installateur la neutralise ou l'enlève. C'est compris dans l'installation : rien à payer en plus."}},
 {"@type":"Question","name":"Pourquoi passer par notre service plutôt que d'appeler un installateur directement ?","acceptedAnswer":{"@type":"Answer","text":"Nous sommes un service privé d'étude. Nous comparons vos aides, montons le dossier, et vous mettons en relation avec un installateur certifié RGE de votre zone. Vous gardez un seul interlocuteur qui sécurise vos démarches."}},
 {"@type":"Question","name":"Comment fonctionne une pompe à chaleur air/eau ?","acceptedAnswer":{"@type":"Answer","text":"Elle prélève l'énergie présente dans l'air extérieur, la relève en température au moyen d'un compresseur, et la restitue dans votre circuit de chauffage existant — radiateurs ou plancher chauffant. C'est pour cela qu'elle consomme 3 à 4 fois moins qu'une chaudière : elle déplace de la chaleur au lieu d'en produire."}},
 {"@type":"Question","name":"Dans quelles régions intervenez-vous ?","acceptedAnswer":{"@type":"Answer","text":"Partout en France métropolitaine, hors Corse."}}
@@ -81,7 +82,7 @@
             <button class="btn btn-light btn-lg" type="button" data-qs="Propriétaire bailleur">Propriétaire bailleur</button>
           </div>
         </div>
-        <p class="hero-disclaimer">Service privé d'étude et de mise en relation, pas un site gouvernemental.</p>
+        <p class="hero-disclaimer"><strong>Si vous ne cochez pas la case à la fin du test, personne ne vous appelle.</strong> Service privé d'étude et de mise en relation, pas un site gouvernemental.</p>
       </div>
         <a class="hero-phone" href="tel:+33780948205">
           <span class="hero-phone-ic"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.24c1.1.37 2.3.57 3.6.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.3.2 2.5.57 3.6a1 1 0 0 1-.25 1Z" fill="currentColor"/></svg></span>
@@ -124,7 +125,7 @@
   <div class="wrap">
     <div class="sec-head reveal">
       <div><span class="eyebrow">Notre solution</span><h2 class="sec-title">La pompe à chaleur air/eau, <span class="it">un confort durable.</span></h2></div>
-      <p class="sec-sub">Reconnue par l'État, éligible aux aides, posée par des installateurs certifiés RGE.</p>
+      <p class="sec-sub">Éligible aux aides de l'État, posée par des installateurs RGE : la qualification que l'État exige pour ces aides.</p>
     </div>
       <div class="state-banner reveal" style="margin-top:2rem; max-width:800px; background:var(--sage-100); color:var(--forest-900); padding:1.25rem 1.5rem; border-radius:var(--radius-card); border:1px solid var(--sage-300); box-shadow:inset 3px 0 0 var(--sage-600); font-weight:500; font-size:1rem; line-height:1.5;">
         Depuis le 1er septembre 2026, l'État a recentré son budget MaPrimeRénov' quasi exclusivement sur les pompes à chaleur.
@@ -134,15 +135,15 @@
       <article class="sol reveal">
         <div class="sol-media"><picture style="display:block"><source type="image/webp" srcset="assets/pac_air_eau-768.webp 768w, assets/pac_air_eau-1024.webp 1024w" sizes="(max-width:37.5em) 92vw, 512px"><img src="assets/pac_air_eau.jpg" alt="Photo d'une pompe à chaleur air/eau" loading="lazy" decoding="async" style="width:100%; height:auto; display:block; object-fit:cover; aspect-ratio:16/9;"  width="1024" height="576"></picture></div>
         <div class="sol-body">
-          <div class="sol-meta"><span class="code">BAR-TH-171</span><span class="sol-tag">Actif · Air / Eau</span></div>
+          <div class="sol-meta"><span class="sol-tag">Actif · Air / Eau</span></div>
           <h3>Pompe à chaleur Air / Eau</h3>
           <p class="sol-desc">Le remplacement direct de votre chaudière fioul ou gaz. Chauffage et eau chaude, sur vos radiateurs ou votre plancher chauffant existants.</p>
         </div>
         <div class="sol-grid">
           <div class="sol-pillar"><span class="k">Ce que vous y gagnez</span>
-            <ul><li>Jusqu'à <strong>70 %</strong> d'économies sur le chauffage</li><li>Compatible installation existante</li><li>Chaleur douce, homogène toute l'année</li></ul></div>
+            <ul><li><strong>3 à 4 fois</strong> moins d'énergie consommée</li><li>Compatible installation existante</li><li>Chaleur douce, homogène toute l'année</li></ul></div>
           <div class="sol-pillar"><span class="k">Éligibilité</span>
-            <ul><li>Fiche CEE <strong>BAR-TH-171</strong></li><li>Cumulable MaPrimeRénov'</li><li><strong>0 € de reste à charge</strong> pour les revenus très modestes, selon votre dossier</li></ul></div>
+            <ul><li><strong>Prime CEE</strong> déduite du devis</li><li>Cumulable avec MaPrimeRénov'</li><li><strong>0 € de reste à charge</strong> pour les revenus très modestes, selon votre dossier</li></ul></div>
         </div>
       </article>
 
@@ -180,7 +181,7 @@
       <li class="step"><div class="num">Étape 01</div><h3>Test d'éligibilité</h3><p>Quelques questions, moins de 2 minutes. Sans engagement.</p></li>
       <li class="step"><div class="num">Étape 02</div><h3>Rappel sous 24 h ouvrées</h3><p>Un conseiller étudie votre situation et vos aides.</p></li>
       <li class="step"><div class="num">Étape 03</div><h3>Devis, aides déduites</h3><p>Un devis clair : aides MaPrimeRénov' et CEE déduites directement.</p></li>
-      <li class="step"><div class="num">Étape 04</div><h3>Installation RGE</h3><p>Un installateur certifié pose votre pompe à chaleur.</p></li>
+      <li class="step"><div class="num">Étape 04</div><h3>Installation RGE</h3><p>Un installateur certifié, nommé avant sa visite, pose votre pompe. Rien à payer avant la fin des travaux.</p></li>
     </ol>
   </div>
 </section>
@@ -194,7 +195,7 @@
       <p>Vous remplissez le test, on vous rappelle une fois, sous 24 heures ouvrées. On vous donne une estimation chiffrée et un devis clair. Vous décidez. C'est tout.</p>
     </div>
     <div class="proof-stats stagger">
-      <div class="proof-stat"><div class="n">70<span class="u">%</span></div><div class="l">d'économies possibles sur le chauffage</div></div>
+      <div class="proof-stat"><div class="n">3-4</div><div class="l">fois moins d'énergie qu'une chaudière fioul ou gaz</div></div>
       <div class="proof-stat"><div class="n">24<span class="u">h</span></div><div class="l">délai de rappel par un conseiller</div></div>
       <div class="proof-stat"><div class="n">100<span class="u">%</span></div><div class="l">installateurs certifiés RGE</div></div>
       <div class="proof-stat"><div class="n">0<span class="u">€</span></div><div class="l">de reste à charge pour les revenus très modestes, selon votre dossier</div></div>
@@ -223,10 +224,11 @@
       <p class="sec-sub">Une autre question ? Appelez-nous au <a class="tel-inline" href="tel:+33780948205">07 80 94 82 05</a>.</p>
     </div>
     <div class="faq reveal d1">
-      <details open><summary>Quel sera mon reste à charge ?</summary><div class="a">Un reste à charge légal minimum de 10% du devis s'applique. Les aides (MaPrimeRénov' + CEE) en couvrent l'essentiel selon vos revenus. Pour les foyers aux revenus les plus modestes, nos installateurs partenaires prennent en charge le solde sur leur propre marge, ce qui ramène le reste à charge à 0 €.</div></details>
+      <details open><summary>Quel sera mon reste à charge ?</summary><div class="a">Un reste à charge légal minimum de 10% du devis s'applique. Les aides (MaPrimeRénov' + CEE) en couvrent l'essentiel selon vos revenus. Pour les foyers aux revenus les plus modestes, nos installateurs partenaires prennent en charge le solde sur leur propre marge, ce qui ramène le reste à charge à 0 €. <strong>Vous ne payez rien avant la fin des travaux.</strong></div></details>
       <details><summary>Comment savoir si je suis éligible ?</summary><div class="a">L'éligibilité dépend de votre <strong>statut</strong> (propriétaire occupant, propriétaire bailleur ou locataire), de votre <strong>logement</strong> et de votre <strong>chauffage actuel</strong>. Le test en ligne vous situe en moins de 2 minutes, et le conseiller confirme le montant exact de vos aides lors du rappel.</div></details>
-      <details><summary>Vais-je être harcelé d'appels ?</summary><div class="a">Non, et ce n'est pas qu'une promesse commerciale : depuis le <strong>11 août 2026</strong>, le démarchage téléphonique en rénovation énergétique est <strong>interdit en France</strong>. Nous appelons uniquement les personnes qui ont <strong>elles-mêmes demandé à être rappelées</strong>, une seule fois, sous 24 heures ouvrées, et seulement au sujet du projet qu'elles ont indiqué (article R223-4 du code de la consommation). Si vous ne cochez pas la case, personne ne vous appelle.</div></details>
-      <details><summary>Qui réalise l'installation ?</summary><div class="a">Un installateur certifié <strong>RGE</strong>. C'est la condition des aides de l'État, et vos travaux sont couverts par la garantie décennale.</div></details>
+      <details><summary>Vais-je être harcelé d'appels ?</summary><div class="a">Non, et ce n'est pas qu'une promesse commerciale : le démarchage téléphonique en rénovation énergétique est <strong>interdit en France</strong>. Nous appelons uniquement les personnes qui ont <strong>elles-mêmes demandé à être rappelées</strong>, une seule fois, sous 24 heures ouvrées, et seulement au sujet du projet qu'elles ont indiqué (article R223-4 du code de la consommation). Si vous ne cochez pas la case, personne ne vous appelle.</div></details>
+      <details><summary>Qui réalise l'installation ?</summary><div class="a">Un installateur certifié <strong>RGE</strong>, la qualification exigée par l'État pour les aides. <strong>Son nom vous est donné avant sa visite</strong>, et vos travaux sont couverts par la garantie décennale.</div></details>
+      <details><summary>Que devient ma vieille cuve de fioul ?</summary><div class="a">L'installateur la neutralise ou l'enlève. <strong>C'est compris dans l'installation</strong> : rien à payer en plus.</div></details>
       <details><summary>Pourquoi passer par notre service plutôt que d'appeler un installateur directement ?</summary><div class="a">Nous sommes un service privé d'étude. Nous comparons vos aides, montons le dossier, et vous mettons en relation avec un installateur certifié RGE de votre zone. Vous gardez un seul interlocuteur qui sécurise vos démarches.</div></details>
       <details><summary>Comment fonctionne une pompe à chaleur air/eau ?</summary><div class="a">Elle prélève l'énergie présente dans l'air extérieur, la relève en température au moyen d'un compresseur, et la restitue dans votre circuit de chauffage existant — radiateurs ou plancher chauffant. C'est pour cela qu'elle consomme 3 à 4 fois moins qu'une chaudière : elle déplace de la chaleur au lieu d'en produire.<figure style="margin:1rem 0 0;"><img src="assets/bar-th-171.svg?v=3" alt="Schéma d'une pompe à chaleur air/eau reliée à un radiateur" loading="lazy" decoding="async" width="400" height="240" style="width:100%;max-width:420px;height:auto;display:block;"></figure></div></details>
       <details><summary>Dans quelles régions intervenez-vous ?</summary><div class="a">Partout en France métropolitaine, hors Corse.</div></details>
@@ -269,7 +271,7 @@
         <legend class="q" tabindex="-1">Votre chauffage actuel ?</legend>
         <div class="opts">
           <label class="opt"><input type="radio" name="chauffage" value="Fioul" required><span class="ot">Fioul</span></label>
-          <label class="opt"><input type="radio" name="chauffage" value="Gaz" required><span class="ot">Gaz</span></label>
+          <label class="opt"><input type="radio" name="chauffage" value="Gaz" required><span class="ot">Gaz de ville</span></label>
           <label class="opt"><input type="radio" name="chauffage" value="Autre" required><span class="ot">Autre</span></label>
         </div>
         <div class="qact"><button type="button" class="btn btn-secondary" data-back>Précédent</button></div>
@@ -287,9 +289,10 @@
 
       <!-- step 4 : surface -->
       <fieldset class="qstep" id="qStep4" data-step="4" hidden>
-        <legend class="q" tabindex="-1">Surface habitable de votre logement ?</legend>
-        <div class="field"><label for="fSurface">Surface (m²) * <span class="opt-hint">— nous intervenons de 20 à 250 m²</span></label><input type="number" id="fSurface" name="surface" min="20" max="250" inputmode="numeric" aria-describedby="surfErr" required>
+        <legend class="q" tabindex="-1">Votre maison</legend>
+        <div class="field"><label for="fSurface">Surface habitable (m²) * <span class="opt-hint">— nous intervenons de 90 à 250 m²</span></label><input type="number" id="fSurface" name="surface" min="1" max="250" inputmode="numeric" aria-describedby="surfErr" required>
           <div id="surfErr" class="error-inline" aria-live="polite" style="color:var(--ocre-500);font-size:0.875rem;margin-top:0.5rem;"></div></div>
+        <fieldset class="anc"><legend class="anc-q">Elle a été construite *</legend><div class="opts"><label class="opt"><input type="radio" name="anciennete" value="Plus de 15 ans" required><span class="ot">il y a plus de 15 ans</span></label><label class="opt"><input type="radio" name="anciennete" value="Moins de 15 ans" required><span class="ot">il y a moins de 15 ans</span></label></div></fieldset>
         <div class="qact"><button type="button" class="btn btn-secondary" data-back>Précédent</button><button type="button" class="btn btn-primary" data-next>Suivant</button></div>
       </fieldset>
 
@@ -397,12 +400,12 @@
       </div>
       <div><h4>Contact</h4><a href="tel:+33780948205">07 80 94 82 05</a><a href="mailto:contact@pac-1euro.com">contact@pac-1euro.com</a><a href="#formulaire">Test d'éligibilité</a></div>
       <div><h4>Navigation</h4><a href="#solutions">Solutions</a><a href="#mecanisme">Comment ça marche</a><a href="#garanties">Garanties</a><a href="#faq">Questions</a></div>
-      <div><h4>Informations</h4><a href="/mentions-legales">Mentions légales</a><a href="/politique-confidentialite">Politique de confidentialité</a><a href="#" id="linkManageCookies">Gérer mes cookies</a><p class="footer-legal">Site édité par ENR DISTRIB · SAS · SIREN 900 397 019. Opéré dans le cadre d'une plateforme d'apport d'affaires (ISOCONSULTING33 LTD). Service financé par le dispositif CEE (loi POPE, 2005).</p></div>
+      <div><h4>Informations</h4><a href="/mentions-legales">Mentions légales</a><a href="/politique-confidentialite">Politique de confidentialité</a><a href="#" id="linkManageCookies">Gérer mes cookies</a><p class="footer-legal">Site édité par ENR DISTRIB · SAS · SIREN 900 397 019. Avec la plateforme CEE d'ISOCONSULTING33 LTD. Service financé par le dispositif CEE (loi POPE, 2005).</p></div>
     </div>
     <div class="footer-bottom"><span>© <span id="year"></span> Groupe Accordeur</span><span>Aides attribuées sous conditions d'éligibilité, selon la réglementation en vigueur.</span></div>
   </div>
 </footer>
 
-<script src="script.js" defer></script>
+<script src="script.js?v=20261204" defer></script>
 </body>
 </html>

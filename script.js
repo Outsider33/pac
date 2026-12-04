@@ -270,6 +270,12 @@ var CONFIG = {
           return;
         }
       }
+      // 04/12 (Madina, question 8) : une maison de moins de 90 m2, ou construite il y a moins de 15 ans,
+      // s'arrete ici, avant le numero de telephone
+      if (step.id === "qStep4") {
+        if (parseInt($("#fSurface").value, 10) < 90) { showHorsCible("Nos installateurs partenaires interviennent sur des maisons de 90 m² habitables ou plus.", "surface_moins_90"); return; }
+        if (answers.anciennete === "Moins de 15 ans") { showHorsCible("Nos installateurs partenaires interviennent sur des maisons construites il y a plus de 15 ans.", "maison_moins_15_ans"); return; }
+      }
       show(Math.min(steps.length - 1, cur + 1), true);
     }
   });
@@ -319,17 +325,16 @@ var CONFIG = {
     });
   });
 
-  // Validation Surface : 20 a 250 m2. Le message enonce NOTRE perimetre d'intervention,
-  // pas une regle imposee au visiteur, et il laisse une porte de sortie (le telephone)
-  // plutot que de clore le parcours.
+  // Validation Surface : au-dela de 250 m2, le message laisse une porte de sortie (le telephone).
+  // En dessous de 90 m2, le test s'arrete au clic sur Suivant (Madina, 04/12, question 8 : « on les arrete »).
   var fSurf = $("#fSurface");
   var surfErr = $("#surfErr");
   if(fSurf) fSurf.addEventListener("input", function() {
     var v = parseInt(this.value, 10);
-    if (v < 20 || v > 250) {
-      this.setCustomValidity("Nous intervenons sur des logements de 20 à 250 m² habitables.");
+    if (v > 250) {
+      this.setCustomValidity("Au-delà de 250 m², votre projet demande une étude à part : appelez-nous.");
       this.setAttribute("aria-invalid", "true");
-      if (surfErr) surfErr.innerHTML = "Nos installateurs interviennent sur des logements de <strong>20 à 250 m²</strong> habitables. En dehors de cette plage, votre projet demande une étude à part : appelez-nous au <a href='tel:+33780948205' style='color:inherit;text-decoration:underline;'>07 80 94 82 05</a>.";
+      if (surfErr) surfErr.innerHTML = "Au-delà de <strong>250 m²</strong> habitables, votre projet demande une étude à part : appelez-nous au <a href='tel:+33780948205' style='color:inherit;text-decoration:underline;'>07 80 94 82 05</a>.";
     } else {
       this.setCustomValidity("");
       this.removeAttribute("aria-invalid");
