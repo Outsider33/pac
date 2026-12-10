@@ -1,0 +1,35 @@
+/* 10/12/2026, décision B4 de Samuel : tout texte du site à 16 px au moins.
+   Chargée en dernier sur chaque page, après les styles de la page. Le contraste était déjà à 7:1 ou plus
+   partout (mesuré le 10/12 sur les cinq pages, en 390 et 1280 px de large) : seules les tailles changent. */
+.skip-link,.btn,.btn-lg,nav.primary a,.hdr-num,.hdr-num small,
+.hero-badge,.hero .note,.hero-phone-l,.qs-label,.hero-disclaimer,.hero .sub,
+.trust-row .pt,.grat-stamp,.grat-stamp .bot,.sol .code,.sol-tag,.sol-pillar .k,.sol-pillar li,.sol-desc,
+.step .num,.step p,.label,.proof-stat .l,.proof-stat .n .u,.form-re li,.qual-count,.opt .ot,.opt .od,
+.field label,.field input,.field select,.field textarea,.tel-wrap .pfx,.opt-hint,.anc-q,
+.ban-list div,.ban-list .ctx,.qsummary,.qsummary a,.qual-status,.consent,.error-inline,
+.footer p,.footer a,.footer h4,.footer-legal,.footer-bottom,
+.prix-chiffre .l,.prix-note,.eyebrow,
+.toc,.toc a,.doc .date,.doc p,.doc li,.aside,.calme,.retrait,.hl,dl.ent dt,dl.ent dd,.qlist li::before{font-size:16px}
+.big-num .u,.prix-chiffre .n .u{font-size:max(16px,.2em)}
+.prix-chiffre .n .u{font-size:max(16px,.42em)}
+/* les petites capitales espacées deviennent trop larges à 16 px : moins d'espace entre les lettres */
+.eyebrow,.hero-badge,.qs-label,.sol-tag,.sol-pillar .k,.step .num,.footer h4,.grat-stamp .bot,.sol .code,.footer-bottom{letter-spacing:.05em}
+.hero-badge{line-height:1.35}
+/* B1 : l'appel d'abord, sur l'écran du résultat */
+.appel-resultat{text-align:center;margin:0 0 1.75rem}
+.appel-resultat .btn{width:100%;justify-content:center}
+.appel-resultat p{margin:.6rem 0 0;color:var(--ink-700)}
+.appel-resultat .btn{flex-direction:column;gap:2px;line-height:1.25}
+.appel-resultat .btn .num{font-size:20px;font-variant-numeric:tabular-nums}
+.ou-formulaire{font-weight:600;margin:0 0 1rem}
+/* en-tête : à 16 px le menu ne tient qu'à partir de 1 200 px ; entre 980 et 1 360 px, l'horaire de l'en-tête s'efface
+   (il reste dans le premier écran et sur le résultat du test) */
+nav.primary a{white-space:nowrap}
+nav.primary{gap:22px;margin-left:32px;margin-right:22px}
+@media (max-width:84.99em){.hdr-num small{display:none}}
+@media (max-width:74.99em){nav.primary{display:none}}
+/* pied de page sur téléphone : la présentation prend toute la largeur, l'adresse mail se coupe au lieu de déborder */
+.footer a{overflow-wrap:anywhere}
+@media (max-width:37.5em){.footer-grid>div:first-child{grid-column:1/-1}}
+/* bandeau des cookies : sa propre marge suffit, celle de .wrap s'y ajoutait et renvoyait « Tout refuser » à la ligne */
+#consentBanner .wrap{padding-left:0;padding-right:0}
