@@ -33,3 +33,8 @@ nav.primary{gap:22px;margin-left:32px;margin-right:22px}
 @media (max-width:37.5em){.footer-grid>div:first-child{grid-column:1/-1}}
 /* bandeau des cookies : sa propre marge suffit, celle de .wrap s'y ajoutait et renvoyait « Tout refuser » à la ligne */
 #consentBanner .wrap{padding-left:0;padding-right:0}
+/* 10/12, patch 0006 : étape « Vos revenus » (16 px au moins, contraste 7:1 comme le reste) */
+.rev-intro,.rev-ctx{font-size:1rem;line-height:1.5;margin:0 0 1rem}
+.rev-idf{margin:1rem 0 0}
+.lien-idf{background:none;border:0;padding:.5rem 0;font:inherit;font-size:1rem;color:var(--sage-700);text-decoration:underline;cursor:pointer;text-align:left}
+#hcRenov a{color:inherit;text-decoration:underline}

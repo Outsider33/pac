@@ -255,8 +255,8 @@
 
     <form class="qual reveal d2" id="qual" action="https://formspree.io/f/xgobgwpk" method="POST" novalidate aria-label="Test d'éligibilité">
       <div class="qual-top">
-        <span class="qual-count mono" aria-live="polite"><b id="qNow">01</b> / 05</span>
-        <div class="qual-bar" id="qBar" role="progressbar" aria-label="Progression du test" aria-valuemin="1" aria-valuemax="5" aria-valuenow="1"><span></span></div>
+        <span class="qual-count mono" aria-live="polite"><b id="qNow">01</b> / 06</span>
+        <div class="qual-bar" id="qBar" role="progressbar" aria-label="Progression du test" aria-valuemin="1" aria-valuemax="6" aria-valuenow="1"><span></span></div>
       </div>
 
       <!-- step 1 : statut -->
@@ -299,8 +299,36 @@
         <div class="qact"><button type="button" class="btn btn-secondary" data-back>Précédent</button><button type="button" class="btn btn-primary" data-next>Suivant</button></div>
       </fieldset>
 
-      <!-- step 5 : contact final -->
+      <!-- step 5 : revenus (E5 du 10/12, banc des 50 personas : avec « Je ne sais pas »).
+           Plafonds MaPrimeRénov' 2026, parcours par geste (service-public.gouv.fr F35083, vérifiée le 01/09/2026) :
+           bleu et jaune passent, violet et rose s'arrêtent. Les réponses restent dans la page tant que la personne
+           n'envoie pas le formulaire : aucun événement d'analyse ne les porte. -->
       <fieldset class="qstep" id="qStep5" data-step="5" hidden>
+        <legend class="q" tabindex="-1">Vos revenus</legend>
+        <p class="rev-intro">Les aides dépendent de vos revenus. Ces deux réponses servent seulement à savoir si nos installateurs peuvent vous aider&nbsp;: elles ne partent nulle part tant que vous ne laissez pas votre numéro.</p>
+        <fieldset class="anc"><legend class="anc-q">Combien de personnes vivent dans votre foyer ? *</legend><div class="opts">
+          <label class="opt"><input type="radio" name="foyer" value="1" required><span class="ot">1</span></label>
+          <label class="opt"><input type="radio" name="foyer" value="2" required><span class="ot">2</span></label>
+          <label class="opt"><input type="radio" name="foyer" value="3" required><span class="ot">3</span></label>
+          <label class="opt"><input type="radio" name="foyer" value="4" required><span class="ot">4</span></label>
+          <label class="opt"><input type="radio" name="foyer" value="5 ou plus" required><span class="ot">5 ou plus</span></label>
+        </div></fieldset>
+        <fieldset class="anc" id="revBloc" hidden><legend class="anc-q">Votre revenu fiscal de référence *&nbsp;: il est écrit en haut de la première page de votre avis d'impôt, à la ligne «&nbsp;Revenu fiscal de référence&nbsp;».</legend>
+          <p class="rev-ctx" id="revCtx"></p>
+          <div class="opts" id="revOpts">
+            <label class="opt"><input type="radio" name="revenus" value="" data-tranche="0" required><span class="ot"></span></label>
+            <label class="opt"><input type="radio" name="revenus" value="" data-tranche="1" required><span class="ot"></span></label>
+            <label class="opt"><input type="radio" name="revenus" value="" data-tranche="2" required><span class="ot"></span></label>
+            <label class="opt"><input type="radio" name="revenus" value="" data-tranche="3" required><span class="ot"></span></label>
+            <label class="opt"><input type="radio" name="revenus" value="Ne sait pas" data-tranche="nsp" required><span class="ot">Je ne sais pas</span></label>
+          </div>
+          <p class="rev-idf"><button type="button" class="lien-idf" id="btnIdf"></button></p>
+        </fieldset>
+        <div class="qact"><button type="button" class="btn btn-secondary" data-back>Précédent</button><button type="button" class="btn btn-primary" data-next>Suivant</button></div>
+      </fieldset>
+
+      <!-- step 6 : contact final -->
+      <fieldset class="qstep" id="qStep6" data-step="6" hidden>
         <div id="qReward" class="reward-box" hidden style="background:var(--sage-50);padding:1.5rem;border-radius:var(--radius-card);margin-bottom:2rem;border:1px solid var(--sage-300);text-align:center;">
           <img src="assets/seal.svg" alt="" width="52" height="52" style="margin-bottom:0.5rem;">
           <h3 style="color:var(--sage-700);margin-bottom:1rem;font-size:1.25rem;">Votre profil semble compatible avec les aides PAC</h3>
@@ -355,8 +383,10 @@
         <!-- hors cible -->
         <div class="qsuccess" id="qHorsCible" hidden tabindex="-1">
           <span class="eyebrow">Non éligible</span>
-          <h3>Votre profil <span class="it">ne correspond pas.</span></h3>
+          <h3 id="hcTitre">Votre profil <span class="it">ne correspond pas.</span></h3>
           <p id="hcMsg">Malheureusement, au vu de vos réponses, vous ne remplissez pas les conditions d'éligibilité pour cette aide.</p>
+          <p id="hcRenov" hidden>Pour les autres revenus, un conseiller France Rénov', service public gratuit, vous dit à quelles aides vous avez droit&nbsp;: <a href="https://france-renov.gouv.fr" rel="noopener">france-renov.gouv.fr</a> ou <a href="tel:+33808800700">0&nbsp;808&nbsp;800&nbsp;700</a>.</p>
+          <p><button type="button" class="btn btn-secondary" id="btnRevIdf" hidden>Ma maison est en Île-de-France&nbsp;: revoir les montants</button></p>
           <a class="btn btn-secondary" href="tel:+33780948205">Une question ? · 07 80 94 82 05</a>
         </div>
       </form>

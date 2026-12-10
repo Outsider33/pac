@@ -149,7 +149,7 @@ var CONFIG = {
 
   /* ---- FORMULAIRE ---- */
   var form = $("#qual"); if (!form) return;
-  var steps = ["qStep1", "qStep2", "qStep3", "qStep4", "qStep5"];
+  var steps = ["qStep1", "qStep2", "qStep3", "qStep4", "qStep5", "qStep6"];
   var cur = 0;
   var elNow = $("#qNow"), bar = $("#qBar"), barSpan = $("#qBar span"), status = $("#qStatus");
   var answers = {};
@@ -177,12 +177,12 @@ var CONFIG = {
       if (el) el.hidden = (idx !== i);
     });
     if (elNow) elNow.textContent = pad(i + 1);
-    if (barSpan) barSpan.style.width = ((i + 1) / 5) * 100 + "%";
-    if (bar) { bar.classList.toggle("full", i === 4); bar.setAttribute("aria-valuenow", i + 1); }
+    if (barSpan) barSpan.style.width = ((i + 1) / steps.length) * 100 + "%";
+    if (bar) { bar.classList.toggle("full", i === steps.length - 1); bar.setAttribute("aria-valuenow", i + 1); }
     setStatus("");
     
-    // Reward screen updates dynamically if step 7
-    if (i === 4) {
+    // l'écran du résultat est la dernière étape
+    if (i === steps.length - 1) {
       if (!answers.statut || !answers.chauffage || !answers.logement || !$("#fSurface").value) {
         $("#qReward").hidden = true;
         $("#qRewardFail").hidden = false;
@@ -211,18 +211,82 @@ var CONFIG = {
     }
   }
 
-  function showHorsCible(msg, reason) {
+  function showHorsCible(msg, reason, revenus) {
     steps.forEach(function (id) { var el = document.getElementById(id); if(el) el.hidden = true; });
     var top = document.querySelector(".qual-top"); if(top) top.hidden = true;
-    var out = document.getElementById("qHorsCible"); 
-    if(out) { 
+    var out = document.getElementById("qHorsCible");
+    if(out) {
       var m = document.getElementById("hcMsg");
       if(m && msg) m.textContent = msg;
+      var ti = document.getElementById("hcTitre");
+      if (ti) ti.innerHTML = revenus ? 'Votre foyer <span class="it">ne correspond pas à notre offre.</span>' : 'Votre profil <span class="it">ne correspond pas.</span>';
+      var fr = document.getElementById("hcRenov"); if (fr) fr.hidden = !revenus;
+      var bi = document.getElementById("btnRevIdf"); if (bi) bi.hidden = !(revenus && !revIdf);
       out.hidden = false; 
-      try { out.focus({ preventScroll: true }); } catch (e) {} 
+      try { out.focus({ preventScroll: true }); } catch (e) {}
     }
+    if (revenus) return; // les revenus ne partent dans aucun événement (promesse de l'étape 5)
     dataLayer.push({ event: "lead_hors_cible", reason: reason || answers.logement || answers.statut || answers.chauffage });
   }
+
+  /* ---- étape 5 : revenus (E5 du 10/12) ----
+     Plafonds MaPrimeRénov' 2026 du revenu fiscal de référence, parcours par geste, par nombre de personnes (1 à 5) :
+     [bleu, jaune, violet]. Source : service-public.gouv.fr/particuliers/vosdroits/F35083 (vérifiée le 01/09/2026).
+     Bleu et jaune passent au résultat ; « Je ne sais pas » aussi (Sabrina vérifie au téléphone) ; violet et rose
+     s'arrêtent sur France Rénov'. Pour « 5 ou plus », les montants affichés sont ceux de 5 personnes : chaque
+     personne en plus relève les plafonds (+ 5 151 € bleu, + 6 598 € jaune hors Île-de-France), donc seule la
+     dernière tranche arrête. Aucune de ces réponses ne part dans un événement d'analyse. */
+  var PLAF = {
+    hors: [[17363, 22259, 31185], [25393, 32553, 45842], [30540, 39148, 55196], [35676, 45735, 64550], [40835, 52348, 73907]],
+    idf:  [[24031, 29253, 40851], [35270, 42933, 60051], [42357, 51564, 71846], [49455, 60208, 84562], [56580, 68877, 96817]]
+  };
+  var COUL = ["bleu", "jaune", "violet", "rose"];
+  var revIdf = false, revKey = "";
+  function eur(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, "\u00a0") + "\u00a0€"; }
+  function foyerIdx() { var v = answers.foyer; return v ? Math.min(5, parseInt(v, 10)) - 1 : -1; }
+  function renderRevenus() {
+    var i = foyerIdx(), bloc = $("#revBloc");
+    if (!bloc) return;
+    if (i < 0) { bloc.hidden = true; return; }
+    bloc.hidden = false;
+    var key = (revIdf ? "idf" : "hors") + i;
+    if (key !== revKey) { // les montants changent : une tranche déjà cochée ne veut plus rien dire
+      revKey = key;
+      var c = form.querySelector("input[name=revenus]:checked");
+      if (c && c.getAttribute("data-tranche") !== "nsp") c.checked = false;
+    }
+    var p = PLAF[revIdf ? "idf" : "hors"][i];
+    var txt = ["Jusqu'à " + eur(p[0]), "De " + eur(p[0] + 1) + " à " + eur(p[1]), "De " + eur(p[1] + 1) + " à " + eur(p[2]), "Plus de " + eur(p[2])];
+    var lieu = revIdf ? "maison en Île-de-France" : "maison hors Île-de-France";
+    var pers = answers.foyer === "5 ou plus" ? "5 personnes ou plus" : (i + 1) + (i ? " personnes" : " personne");
+    $$("#revOpts input[name=revenus]").forEach(function (r) {
+      var k = r.getAttribute("data-tranche");
+      if (k === "nsp") return;
+      k = parseInt(k, 10);
+      r.nextElementSibling.textContent = txt[k];
+      r.value = COUL[k] + " : " + txt[k] + " (" + pers + ", " + lieu + ")";
+    });
+    var ctx = $("#revCtx"); if (ctx) ctx.textContent = "Montants pour " + pers + ", " + lieu + ".";
+    var b = $("#btnIdf"); if (b) b.textContent = revIdf ? "Maison hors Île-de-France ? Voir les autres montants" : "Maison en Île-de-France ? Voir les montants d'Île-de-France";
+  }
+  var btnIdf = $("#btnIdf");
+  if (btnIdf) btnIdf.addEventListener("click", function () { revIdf = !revIdf; renderRevenus(); });
+  function revenusArrete() {
+    var r = form.querySelector("input[name=revenus]:checked");
+    if (!r) return false;
+    var k = r.getAttribute("data-tranche");
+    if (k === "nsp") return false;
+    k = parseInt(k, 10);
+    return answers.foyer === "5 ou plus" ? k === 3 : k >= 2;
+  }
+  var btnRevIdf = $("#btnRevIdf");
+  if (btnRevIdf) btnRevIdf.addEventListener("click", function () {
+    revIdf = true; renderRevenus();
+    var out = $("#qHorsCible"); if (out) out.hidden = true;
+    var top = document.querySelector(".qual-top"); if (top) top.hidden = false;
+    show(4, true);
+  });
+
 
   function showSsc() {
     steps.forEach(function (id) { var el = document.getElementById(id); if(el) el.hidden = true; });
@@ -276,6 +340,10 @@ var CONFIG = {
         if (parseInt($("#fSurface").value, 10) < 90) { showHorsCible("Nos installateurs partenaires interviennent sur des maisons de 90 m² habitables ou plus.", "surface_moins_90"); return; }
         if (answers.anciennete === "Moins de 15 ans") { showHorsCible("Nos installateurs partenaires interviennent sur des maisons construites il y a plus de 15 ans.", "maison_moins_15_ans"); return; }
       }
+      if (step.id === "qStep5" && revenusArrete()) {
+        showHorsCible("Nos installateurs partenaires prennent les foyers aux revenus très modestes et modestes.", "revenus", true);
+        return;
+      }
       show(Math.min(steps.length - 1, cur + 1), true);
     }
   });
@@ -284,6 +352,7 @@ var CONFIG = {
   $$("input[type=radio]", form).forEach(function (r) {
     r.addEventListener("change", function () {
       answers[r.name] = r.value;
+      if (r.name === "foyer") renderRevenus();
       
       if (r.name === "statut") {
         // 07/10 : un locataire suit la même fiche que le propriétaire (demande de Madina : il faut tous les avoir au téléphone)
