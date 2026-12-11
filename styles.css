@@ -107,11 +107,8 @@ nav.primary a:hover::after{transform:scaleX(1)}
 /* =========================================================================
    HERO (photo plein cadre + cartouche flottant a gauche)
    ========================================================================= */
-.hero{position:relative;min-height:88vh;min-height:88svh;display:flex;flex-direction:column;justify-content:flex-end;
-  overflow:hidden;background:var(--forest-900);color:var(--ivory-50);padding:0;border:0}
-.hero::before{content:"";position:absolute;inset:0;background:url('assets/hero-facade-hd.jpg') 62% 22%/cover no-repeat;background-image:image-set(url('assets/hero-facade-hd.webp') type('image/webp'),url('assets/hero-facade-hd.jpg') type('image/jpeg'));transform:scale(1.06);animation:ken 28s ease-out forwards}
-.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,46,42,.52),rgba(8,46,42,0) 18%,rgba(8,46,42,0) 56%,rgba(8,46,42,.42) 100%),linear-gradient(90deg,rgba(8,46,42,.48),rgba(8,46,42,.04) 50%,transparent 70%)}
-@keyframes ken{from{transform:scale(1.12)}to{transform:scale(1)}}
+.hero{position:relative;display:flex;flex-direction:column;justify-content:flex-end;
+  overflow:hidden;background:var(--ivory-50);color:var(--ivory-50);padding:0;border:0}
 .hero .wrap{position:relative;z-index:2;width:100%;display:flex;align-items:flex-end;padding:clamp(104px,16vh,164px) var(--s5) 56px}
 .cartouche{display:flex;flex-direction:column;gap:14px;max-width:520px;padding:36px 40px;
   background:rgba(8,46,42,.9);backdrop-filter:blur(22px) saturate(1.2);
@@ -171,11 +168,9 @@ nav.primary a:hover::after{transform:scaleX(1)}
 /* solution rows */
 .solutions{display:flex;flex-direction:column;gap:18px;margin-top:52px}
 .sol{background:#fff;border:1px solid var(--border);border-radius:var(--radius-card);padding:0;overflow:hidden;
-  display:grid;grid-template-columns:1.05fr 1.7fr;position:relative;transition:border-color 260ms,transform 340ms var(--ease),box-shadow 340ms}
+  display:grid;grid-template-columns:1fr;position:relative;transition:border-color 260ms,transform 340ms var(--ease),box-shadow 340ms}
 .sol::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--terra-500);transform:scaleY(0);transform-origin:top;transition:transform 420ms var(--ease)}
 .sol:hover::before{transform:scaleY(1)} .sol:hover{border-color:var(--sage-600);transform:translateY(-3px);box-shadow:var(--shadow-card)}
-.sol-media{background:var(--cream-50);border-right:1px solid var(--border);padding:28px;display:flex;align-items:center;justify-content:center}
-.sol-media img{width:100%;height:100%;object-fit:cover;border-radius:var(--radius-card)}
 .sol-body{padding:30px 36px;display:flex;flex-direction:column;gap:10px}
 .sol-meta{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
 .sol .code{font-family:var(--font-mono);font-size:11px;color:var(--terra-700);letter-spacing:.08em;transition:letter-spacing 300ms}
@@ -347,8 +342,6 @@ legend.q{padding:0;outline:0}
    ========================================================================= */
 @media (max-width:61.25em){
   nav.primary{display:none}
-  .hero{min-height:92vh;min-height:92svh}
-  .hero::after{background:linear-gradient(0deg,rgba(8,46,42,.62),rgba(8,46,42,.14) 46%,transparent 72%)}
   .cartouche{max-width:560px;padding:26px 24px}
   .grat-inner{grid-template-columns:1fr;gap:32px}
   .sol{grid-template-columns:1fr} .sol-grid{border-left:0;border-top:1px solid var(--border);padding-top:24px}
@@ -361,11 +354,9 @@ legend.q{padding:0;outline:0}
   .sticky-cta{display:flex}
 }
 @media (max-width:37.5em){
-  .sol-media{border-right:0;border-bottom:1px solid var(--border);padding:20px}
   .sol-grid{grid-template-columns:1fr}
   section{padding:60px 0}
   .hdr .btn-primary{display:none}
-  .hero::before{background-image:url('assets/hero-facade-900.jpg');background-image:image-set(url('assets/hero-facade-900.webp') type('image/webp'),url('assets/hero-facade-900.jpg') type('image/jpeg'));background-position:62% 22%}
   .cartouche{max-width:100%;padding:24px 22px}
   .opts{grid-template-columns:1fr} .grid2{grid-template-columns:1fr} .mech{grid-template-columns:1fr}
   .footer-grid{grid-template-columns:1fr 1fr}
