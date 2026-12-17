@@ -139,9 +139,9 @@ var CONFIG = {
     var term = (urlParams.get("utm_term") || "").toLowerCase();
     var combined = camp + " " + term;
     if (combined.indexOf("fioul") !== -1) {
-      heroSub.textContent = "Remplacez votre chaudière fioul. Aides MaPrimeRénov' et CEE déduites de votre devis.";
+      heroSub.textContent = "Remplacez votre chaudière fioul. Prime CEE déduite de votre devis.";
     } else if (combined.indexOf("gaz") !== -1) {
-      heroSub.textContent = "Remplacez votre chaudière gaz. Aides MaPrimeRénov' et CEE déduites de votre devis.";
+      heroSub.textContent = "Remplacez votre chaudière gaz. Prime CEE déduite de votre devis.";
     } else if (combined.indexOf("aide") !== -1 || combined.indexOf("prime") !== -1) {
       heroSub.textContent = "Vérifiez les aides et votre reste à charge.";
     }
@@ -197,7 +197,7 @@ var CONFIG = {
             chaufItem.innerHTML = "<span class=\"mono\" style=\"color:var(--ink-500);margin-right:.5rem;\">01</span><b>Chaudière " + answers.chauffage.toLowerCase() + "</b> : prioritaire pour le remplacement";
         }
         
-        var aideTxt = (answers.statut === "Locataire") ? "Information Locataire : Les aides sont versées à votre propriétaire, pas directement à vous. Si vous êtes motivé, on peut vous envoyer un dossier à lui transmettre." : (answers.chauffage === "Électrique") ? "Prime CEE déduite de votre devis, montant confirmé lors de l'étude." : "Aides MaPrimeRénov' et CEE déduites de votre devis, selon vos revenus : Sabrina calcule avec vous ce qui resterait à payer.";
+        var aideTxt = (answers.statut === "Locataire") ? "Information Locataire : Les aides sont versées à votre propriétaire, pas directement à vous. Si vous êtes motivé, on peut vous envoyer un dossier à lui transmettre." : (answers.chauffage === "Électrique") ? "Prime CEE déduite de votre devis, montant confirmé lors de l'étude." : "Prime CEE déduite de votre devis, selon vos revenus : Sabrina calcule avec vous ce qui resterait à payer.";
         $("#rwdAidesTxt").textContent = aideTxt;
         $("#rwdAides").style.display = "list-item";
       }
