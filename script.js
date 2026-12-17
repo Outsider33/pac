@@ -529,6 +529,14 @@ var CONFIG = {
           dataLayer.push({ event: locataire ? "lead_locataire" : "form_submit_success",
             lead_canal: "telephone",
             lead_statut: answers.statut || "", lead_chauffage: answers.chauffage || "", lead_logement: answers.logement || "" });
+
+          // 18/12 : Umami ne comptait que les visites. Ce signal compte les tests envoyés et dit de quelle page du site
+          // venait la personne (chemin seulement). Aucune donnée personnelle : ni nom, ni téléphone, ni adresse.
+          try {
+            var depuis = "";
+            if (document.referrer.indexOf(location.origin + "/") === 0) depuis = document.referrer.slice(location.origin.length).split("#")[0].split("?")[0];
+            if (window.umami && window.umami.track) window.umami.track(locataire ? "test-envoye-locataire" : "test-envoye", { chauffage: answers.chauffage || "", depuis: depuis || "(entree directe)" });
+          } catch (e4) {}
         }
         else { setStatus("Une erreur est survenue. Réessayez ou appelez-nous.", true); }
       })
