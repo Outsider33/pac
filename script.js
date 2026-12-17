@@ -232,10 +232,12 @@ var CONFIG = {
   /* ---- étape 5 : revenus (E5 du 10/12) ----
      Plafonds MaPrimeRénov' 2026 du revenu fiscal de référence, parcours par geste, par nombre de personnes (1 à 5) :
      [bleu, jaune, violet]. Source : service-public.gouv.fr/particuliers/vosdroits/F35083 (vérifiée le 01/09/2026).
-     Bleu et jaune passent au résultat ; « Je ne sais pas » aussi (Sabrina vérifie au téléphone) ; violet et rose
-     s'arrêtent sur France Rénov'. Pour « 5 ou plus », les montants affichés sont ceux de 5 personnes : chaque
-     personne en plus relève les plafonds (+ 5 151 € bleu, + 6 598 € jaune hors Île-de-France), donc seule la
-     dernière tranche arrête. Aucune de ces réponses ne part dans un événement d'analyse. */
+     17/12 : bleu, jaune et violet passent au résultat ; « Je ne sais pas » aussi (Sabrina
+     vérifie au téléphone) ; seul rose s'arrête sur France Rénov'. Depuis le 11/12, la prime CEE des revenus
+     intermédiaires reprend les plafonds violets de MaPrimeRénov' (JeChange, arrêté du 8/12/2026). Pour « 5 ou plus »,
+     les montants affichés sont ceux de 5 personnes : chaque personne en plus relève le plafond violet (+ 9 357 € hors
+     Île-de-France, + 12 257 € en Île-de-France), donc aucune tranche n'arrête. Aucune de ces réponses ne part dans un
+     événement d'analyse. */
   var PLAF = {
     hors: [[17363, 22259, 31185], [25393, 32553, 45842], [30540, 39148, 55196], [35676, 45735, 64550], [40835, 52348, 73907]],
     idf:  [[24031, 29253, 40851], [35270, 42933, 60051], [42357, 51564, 71846], [49455, 60208, 84562], [56580, 68877, 96817]]
@@ -277,7 +279,7 @@ var CONFIG = {
     var k = r.getAttribute("data-tranche");
     if (k === "nsp") return false;
     k = parseInt(k, 10);
-    return answers.foyer === "5 ou plus" ? k === 3 : k >= 2;
+    return answers.foyer === "5 ou plus" ? false : k === 3;
   }
   var btnRevIdf = $("#btnRevIdf");
   if (btnRevIdf) btnRevIdf.addEventListener("click", function () {
@@ -341,7 +343,7 @@ var CONFIG = {
         if (answers.anciennete === "Moins de 15 ans") { showHorsCible("Nos installateurs partenaires interviennent sur des maisons construites il y a plus de 15 ans.", "maison_moins_15_ans"); return; }
       }
       if (step.id === "qStep5" && revenusArrete()) {
-        showHorsCible("Nos installateurs partenaires prennent les foyers aux revenus très modestes et modestes.", "revenus", true);
+        showHorsCible("Nos installateurs partenaires prennent les foyers aux revenus très modestes, modestes et intermédiaires.", "revenus", true);
         return;
       }
       show(Math.min(steps.length - 1, cur + 1), true);
