@@ -21,8 +21,8 @@
 <link rel="stylesheet" href="fonts/fonts.css?v=20261204" />
 <link rel="stylesheet" href="styles.css?v=20261217" />
 <style>
-  .lp-hero{padding:130px 0 40px;border-bottom:1px solid var(--border)}
-  .lp-wrap{display:grid;grid-template-columns:230px 1fr;gap:56px;padding:56px 0 90px;align-items:start}
+  .lp-hero{padding:130px var(--s5) 40px;border-bottom:1px solid var(--border)}
+  .lp-wrap{display:grid;grid-template-columns:230px 1fr;gap:56px;padding:56px var(--s5) 90px;align-items:start}
   .toc{position:sticky;top:96px;font-family:var(--font-mono);font-size:12px;display:flex;flex-direction:column;gap:2px}
   .toc a{padding:8px 12px;color:var(--ink-500);border-left:2px solid transparent;transition:border-color .2s,color .2s}
   .toc a:hover{color:var(--ink-900);border-left-color:var(--terra-500)}
@@ -146,7 +146,7 @@
 
 <footer class="footer"><div class="wrap footer-bottom">
   <span>© <span id="y"></span> Groupe Accordeur — ENR DISTRIB</span>
-  <span><a href="/mentions-legales" style="color:rgba(242,237,227,.6)">Mentions légales</a> · <a href="/politique-confidentialite" style="color:rgba(242,237,227,.6)">Politique de confidentialité</a></span>
+  <span><a href="/mentions-legales">Mentions légales</a> · <a href="/politique-confidentialite">Politique de confidentialité</a></span>
 </div></footer>
 <script>document.getElementById('y').textContent=new Date().getFullYear();</script>
 </body>

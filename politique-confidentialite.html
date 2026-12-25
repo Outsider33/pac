@@ -12,8 +12,8 @@
 <link rel="stylesheet" href="fonts/fonts.css?v=20261204" />
 <link rel="stylesheet" href="styles.css?v=20261204" />
 <style>
-  .lp-hero{padding:130px 0 40px;border-bottom:1px solid var(--border)}
-  .lp-wrap{display:grid;grid-template-columns:230px 1fr;gap:56px;padding:56px 0 90px;align-items:start}
+  .lp-hero{padding:130px var(--s5) 40px;border-bottom:1px solid var(--border)}
+  .lp-wrap{display:grid;grid-template-columns:230px 1fr;gap:56px;padding:56px var(--s5) 90px;align-items:start}
   .toc{position:sticky;top:96px;font-family:var(--font-mono);font-size:12px;display:flex;flex-direction:column;gap:2px}
   .toc a{padding:8px 12px;color:var(--ink-500);border-left:2px solid transparent;transition:border-color .2s,color .2s}
   .toc a:hover{color:var(--ink-900);border-left-color:var(--terra-500)}
@@ -58,7 +58,7 @@
   </nav>
 
   <div class="doc">
-    <p class="date">Dernière mise à jour : <!-- À DATER --> 2026</p>
+    <p class="date">Dernière mise à jour : 25 décembre 2026</p>
 
     <section id="responsable">
       <h2>Responsable du traitement</h2>
@@ -69,10 +69,12 @@
       <h2>Données collectées</h2>
       <p>Via le formulaire de test d'éligibilité :</p>
       <ul>
-        <li>Statut (propriétaire / locataire occupant) et type de chauffage actuel</li>
+        <li>Statut (propriétaire occupant, propriétaire bailleur ou locataire), chauffage actuel, type et ancienneté du logement</li>
+        <li>Nombre de personnes du foyer et tranche de revenu fiscal de référence, pour vérifier vos aides (vous pouvez répondre « Je ne sais pas »)</li>
         <li>Nom et prénom, téléphone, email</li>
         <li>Adresse / commune (saisie assistée via la Base Adresse Nationale) et surface du logement</li>
-        <li>Créneau de rappel souhaité</li>
+        <li>Créneau de rappel souhaité, et preuve de votre demande de rappel (case cochée, date et heure)</li>
+        <li>Page d'arrivée et provenance de la visite (étiquettes utm, identifiant de clic Google Ads)</li>
       </ul>
       <p>Des données techniques sont enregistrées à l'envoi (adresse IP, navigateur, date et heure).</p>
       <div class="hl">L'autocomplétion d'adresse utilise l'<strong>API Adresse</strong> du service public français (api-adresse.data.gouv.fr) : aucune donnée n'est transférée hors Union européenne pour cette fonction.</div>
@@ -114,14 +116,13 @@
       <p>Le site utilise <strong>des cookies de suivi publicitaire (Google Ads), déposés uniquement après votre consentement exprès</strong> et pilotés par le Consent Mode v2 de Google. En l'absence de consentement, aucun de ces cookies n'est déposé. La mesure d'audience, elle, repose sur Cloudflare Web Analytics et Umami, sans cookie et sans identification individuelle. Vous pouvez modifier ou retirer votre choix à tout moment via le lien « Gérer mes cookies » en pied de page.</p>
     </section>
 
-    <div class="aside"><strong>Avertissement.</strong> Document établi pour un lancement initial (MVP), à faire relire par un conseil juridique avant montée en charge. À vérifier : désignation éventuelle d'un représentant UE (art. 27 RGPD) pour la plateforme britannique.</div>
   </div>
 </div>
 </main>
 
 <footer class="footer"><div class="wrap footer-bottom">
   <span>© <span id="y"></span> Groupe Accordeur — ENR DISTRIB</span>
-  <span><a href="/mentions-legales" style="color:rgba(242,237,227,.6)">Mentions légales</a></span>
+  <span><a href="/mentions-legales">Mentions légales</a></span>
 </div></footer>
 <script>document.getElementById('y').textContent=new Date().getFullYear();</script>
 </body>
